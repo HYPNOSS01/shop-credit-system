@@ -1,0 +1,39 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Debts & Payments - Shop Credit System</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <nav>
+        <a href="index.html">Dashboard</a>
+        <a href="customers.html">Customers</a>
+        <a href="debts.html">Debts & Payments</a>
+    </nav>
+    <div class="container">
+        <h1>Debts & Payments</h1>
+        <select id="customer-select">
+            <option value="">Select Customer</option>
+        </select>
+        
+        <h2>Add Debt</h2>
+        <form id="debt-form">
+            <input type="number" id="debt-amount" placeholder="Amount" required>
+            <input type="text" id="debt-desc" placeholder="Description">
+            <button type="submit">Add Debt</button>
+        </form>
+
+        <h2>Add Payment</h2>
+        <form id="payment-form">
+            <input type="number" id="payment-amount" placeholder="Amount" required>
+            <button type="submit">Add Payment</button>
+        </form>
+
+        <h2>History</h2>
+        <div id="history"></div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

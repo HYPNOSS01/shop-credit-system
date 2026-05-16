@@ -1,0 +1,252 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopCredit Pro | ระบบบริหารร้านค้าอัจฉริยะ</title>
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800&family=Prompt:wght@300;400;600&display=swap" rel="stylesheet">
+    <!-- Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside>
+            <div class="logo-container">
+                <div class="logo-icon">
+                    <i data-lucide="zap" style="color: white;"></i>
+                </div>
+                <h2 style="font-weight: 800; letter-spacing: -1px;">ShopCredit <span style="color: var(--primary);">PRO</span></h2>
+            </div>
+
+            <nav class="nav-links">
+                <a href="#" class="nav-item active" onclick="showPage('dashboard')">
+                    <i data-lucide="layout-dashboard"></i>
+                    <span>แผงควบคุม</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showPage('customers')">
+                    <i data-lucide="users"></i>
+                    <span>จัดการลูกค้า</span>
+                </a>
+                <a href="#" class="nav-item" onclick="showPage('debts')">
+                    <i data-lucide="receipt"></i>
+                    <span>ยอดค้างชำระ</span>
+                </a>
+            </nav>
+
+            <div class="user-info" style="margin-top: auto; padding: 1rem; border-top: 1px solid var(--glass-border);">
+                <div style="display: flex; align-items: center; gap: 0.75rem;">
+                    <div style="width: 32px; height: 32px; background: #334155; border-radius: 50%; display: flex; align-items: center; justify-content: center;">
+                        <i data-lucide="user" size="16"></i>
+                    </div>
+                    <div>
+                        <p style="font-size: 0.85rem; font-weight: 600;">เจ้าของร้าน</p>
+                        <p style="font-size: 0.75rem; color: var(--text-muted);">Admin Mode</p>
+                    </div>
+                </div>
+            </div>
+        </aside>
+
+        <!-- Main Content Area -->
+        <main>
+            <!-- Dashboard Page -->
+            <section id="dashboard" class="page active">
+                <header style="margin-bottom: 2rem;">
+                    <h1 style="font-size: 2rem; font-weight: 800;">สวัสดี, <span style="color: var(--primary);">ยินดีต้อนรับกลับ</span></h1>
+                    <p style="color: var(--text-muted);">สรุปภาพรวมร้านค้าของคุณวันนี้</p>
+                </header>
+
+                <div class="stats-grid">
+                    <div class="stat-card glass">
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">ยอดค้างชำระรวม</p>
+                        <div class="stat-value" id="totalDebt">0.00</div>
+                        <p style="color: var(--accent); font-size: 0.8rem;">฿ บาท</p>
+                    </div>
+                    <div class="stat-card glass">
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">ลูกค้าทั้งหมด</p>
+                        <div class="stat-value" id="totalCustomers">0</div>
+                        <p style="color: var(--primary); font-size: 0.8rem;">ราย</p>
+                    </div>
+                    <div class="stat-card glass">
+                        <p style="color: var(--text-muted); font-size: 0.9rem;">รายการวันนี้</p>
+                        <div class="stat-value" id="todayTransactions">0</div>
+                        <p style="color: var(--secondary); font-size: 0.8rem;">รายการ</p>
+                    </div>
+                </div>
+
+                <div class="glass" style="padding: 2rem;">
+                    <h3 style="margin-bottom: 1.5rem; display: flex; align-items: center; gap: 0.5rem;">
+                        <i data-lucide="trending-up" size="20" style="color: var(--primary);"></i>
+                        ความเคลื่อนไหวล่าสุด
+                    </h3>
+                    <div id="recentActivity">
+                        <!-- Activity items go here -->
+                        <p style="color: var(--text-muted); text-align: center; padding: 2rem;">ไม่มีข้อมูลความเคลื่อนไหว</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Customers Page -->
+            <section id="customers" class="page">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1 style="font-size: 2rem; font-weight: 800;">จัดการลูกค้า</h1>
+                    <button class="btn btn-primary" onclick="openModal('customerModal')">
+                        <i data-lucide="plus"></i> เพิ่มลูกค้าใหม่
+                    </button>
+                </div>
+
+                <div class="glass" style="padding: 1.5rem; margin-bottom: 2rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <input type="text" id="customerSearch" placeholder="ค้นหาลูกค้าด้วยชื่อหรือเบอร์โทร..." onkeyup="filterCustomers()">
+                    </div>
+                </div>
+
+                <div class="glass data-table-container">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ชื่อลูกค้า</th>
+                                <th>เบอร์โทรศัพท์</th>
+                                <th>ที่อยู่</th>
+                                <th>ยอดค้าง</th>
+                                <th>ค้างนาน (วัน)</th>
+                                <th>จัดการ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="customerTableBody">
+                            <!-- Customers populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Debts Page -->
+            <section id="debts" class="page">
+                <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 2rem;">
+                    <h1 style="font-size: 2rem; font-weight: 800;">ยอดค้างชำระ & การชำระเงิน</h1>
+                    <div style="display: flex; gap: 1rem;">
+                        <button class="btn btn-primary" onclick="openModal('debtModal')">
+                            <i data-lucide="plus-circle"></i> บันทึกยอดค้าง
+                        </button>
+                        <button class="btn glass" onclick="openModal('paymentModal')" style="border-color: #34d399; color: #34d399;">
+                            <i data-lucide="check-circle"></i> รับชำระเงิน
+                        </button>
+                    </div>
+                </div>
+
+                <div class="glass" style="padding: 1.5rem; margin-bottom: 2rem;">
+                    <div class="form-group" style="margin-bottom: 0;">
+                        <input type="text" id="debtSearch" placeholder="ค้นหาตามชื่อลูกค้าในประวัติ..." onkeyup="filterDebts()">
+                    </div>
+                </div>
+
+                <div class="glass data-table-container">
+                    <h3 style="padding: 1.5rem; border-bottom: 1px solid var(--glass-border);">ประวัติรายการล่าสุด</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>วันที่</th>
+                                <th>ลูกค้า</th>
+                                <th>รายการ</th>
+                                <th>จำนวนเงิน</th>
+                                <th>ค้างมาแล้ว</th>
+                                <th>สถานะ</th>
+                            </tr>
+                        </thead>
+                        <tbody id="debtTableBody">
+                            <!-- Debts populated via JS -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <!-- Modals -->
+    <!-- Add Customer Modal -->
+    <div id="customerModal" class="modal">
+        <div class="modal-content glass">
+            <h2 style="margin-bottom: 1.5rem;">เพิ่มลูกค้าใหม่</h2>
+            <div class="form-group">
+                <label>ชื่อ-นามสกุล</label>
+                <input type="text" id="custName" placeholder="เช่น นายสมชาย ใจดี">
+            </div>
+            <div class="form-group">
+                <label>เบอร์โทรศัพท์</label>
+                <input type="text" id="custPhone" placeholder="08x-xxx-xxxx">
+            </div>
+            <div class="form-group">
+                <label>ที่อยู่ (ถ้ามี)</label>
+                <textarea id="custAddress" placeholder="ระบุที่อยู่สำหรับการจัดส่งหรือติดต่อ" rows="3"></textarea>
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="btn glass" onclick="closeModal('customerModal')" style="flex: 1;">ยกเลิก</button>
+                <button class="btn btn-primary" onclick="addCustomer()" style="flex: 1;">บันทึกข้อมูล</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Add Debt Modal -->
+    <div id="debtModal" class="modal">
+        <div class="modal-content glass">
+            <h2 style="margin-bottom: 1.5rem;">บันทึกยอดค้างชำระ</h2>
+            <div class="form-group">
+                <label>เลือกลูกค้า</label>
+                <select id="debtCustomerSelect">
+                    <option value="">-- เลือกลูกค้า --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>รายการสินค้า</label>
+                <input type="text" id="debtItem" placeholder="เช่น ข้าวสาร 5 กก.">
+            </div>
+            <div class="form-group">
+                <label>จำนวนเงิน (บาท)</label>
+                <input type="number" id="debtAmount" placeholder="0.00">
+            </div>
+            <div class="form-group">
+                <label>หมายเหตุ</label>
+                <input type="text" id="debtNote" placeholder="ระบุรายละเอียดเพิ่มเติม">
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="btn glass" onclick="closeModal('debtModal')" style="flex: 1;">ยกเลิก</button>
+                <button class="btn btn-primary" onclick="saveDebt()" style="flex: 1;">บันทึกยอดค้าง</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Payment Modal -->
+    <div id="paymentModal" class="modal">
+        <div class="modal-content glass">
+            <h2 style="margin-bottom: 1.5rem;">รับชำระเงิน</h2>
+            <div class="form-group">
+                <label>เลือกลูกค้า</label>
+                <select id="paymentCustomerSelect">
+                    <option value="">-- เลือกลูกค้า --</option>
+                </select>
+            </div>
+            <div class="form-group">
+                <label>จำนวนเงินที่ชำระ (บาท)</label>
+                <input type="number" id="paymentAmount" placeholder="0.00">
+            </div>
+            <div style="display: flex; gap: 1rem; margin-top: 2rem;">
+                <button class="btn glass" onclick="closeModal('paymentModal')" style="flex: 1;">ยกเลิก</button>
+                <button class="btn btn-primary" onclick="savePayment()" style="flex: 1; background: linear-gradient(135deg, #10b981, #3b82f6);">บันทึกการรับเงิน</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="app.js"></script>
+    <script>
+        // Initialize Lucide icons
+        lucide.createIcons();
+    </script>
+</body>
+</html>
